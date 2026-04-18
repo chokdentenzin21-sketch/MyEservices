@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Schedule - Student E-Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans" x-data="schedulePage()">
+
+    <div class="min-h-screen">
+
+        <nav class="bg-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex">
+                        <div class="flex-shrink-0 flex items-center">
+                            <span class="text-xl font-bold text-blue-700">METRO STATE</span>
+                        </div>
+                        <div class="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
+                            <a href="index.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                Dashboard
+                            </a>
+                            <a href="academics.html" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium" aria-current="page">
+                                Academics
+                            </a>
+                            <a href="finances.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                Finances
+                            </a>
+                            <a href="profile.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                My Profile
+                            </a>
+                            <a href="employment.html" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                Student Employment
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                        <span class="text-sm text-gray-600">Student Name</span>
+                        <a href="#" class="ml-4 text-sm text-gray-500 hover:text-gray-700">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col lg:flex-row lg:space-x-8">
+
+                    <nav class="lg:w-1/4 mb-6 lg:mb-0">
+                        <div class="sticky top-10">
+                            <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Plan & Register</h2>
+                            <ul class="space-y-1 mb-6">
+                                <li><a href="search.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Search for a Course</a></li>
+                                <li><a href="schedule-builder.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Schedule Builder</a></li>
+                                <li><a href="plan.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Review My Plan</a></li>
+                                <li><a href="quick-add.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Register (Quick Add)</a></li>
+                                <li><a href="schedule.html" class="block px-3 py-2 rounded-md text-sm font-medium text-white bg-blue-600">View/Modify Schedule</a></li>
+                            </ul>
+                            
+                            <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">My Progress</h2>
+                            <ul class="space-y-1 mb-6">
+                                <li><a href="audit.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Degree Audit</a></li>
+                                <li><a href="planner.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Graduation Planner</a></li>
+                                <li><a href="transcripts.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Unofficial Transcripts</a></li>
+                                <li><a href="grades.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Check Grades</a></li>
+                                <li><a href="transfer.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Transfer Review</a></li>
+                            </ul>
+                            <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Academic Status</h2>
+                            <ul class="space-y-1">
+                                <li><a href="holds.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Registration Holds</a></li>
+                                <li><a href="window.html" class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-200">Registration Window</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+
+                    <div class="lg:w-3/4">
+                        
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h1 class="text-3xl font-bold text-gray-900">View / Modify Schedule</h1>
+                                <div class="mt-2 text-sm text-gray-600">
+                                    <p><strong>Major:</strong> Computer Information Technology</p>
+                                    <p><strong>Advisor:</strong> Advisor</p>
+                                </div>
+                            </div>
+                            <button @click="window.print()" class="inline-block bg-white text-gray-700 border border-gray-300 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-50">
+                                Printable Schedule
+                            </button>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="border-b border-gray-200">
+                                <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                                    <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Summer 2025</a>
+                                    <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Fall 2025</a>
+                                    <a href="#" class="border-blue-600 text-blue-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" aria-current="page">Spring 2026</a>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+
+                            <template x-if="registered.length === 0">
+                                <div class="bg-white rounded-xl shadow-lg p-12 text-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 mx-auto text-gray-400 mb-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                                    </svg>
+                                    <p class="text-gray-500 text-lg mb-4">No courses registered yet for Spring 2026.</p>
+                                    <a href="search.html" class="inline-block bg-blue-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-blue-700">
+                                        Search for Courses
+                                    </a>
+                                </div>
+                            </template>
+
+                            <template x-for="course in registered" :key="course.id">
+                                <div x-data="{ open: false }" class="bg-white rounded-xl shadow-lg">
+                                    <div class="p-6">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <p class="text-sm font-medium text-blue-600" x-text="course.code"></p>
+                                                <h2 class="text-xl font-semibold text-gray-900" x-text="course.name"></h2>
+                                            </div>
+                                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800">Registered</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 border-t border-b border-gray-200 py-4">
+                                            <div>
+                                                <label class="text-xs font-medium text-gray-500">Time / Days</label>
+                                                <p class="text-sm font-medium text-gray-800" x-text="course.time"></p>
+                                            </div>
+                                            <div>
+                                                <label class="text-xs font-medium text-gray-500">Credits</label>
+                                                <p class="text-sm font-medium text-gray-800" x-text="course.credits"></p>
+                                            </div>
+                                            <div>
+                                                <label class="text-xs font-medium text-gray-500">Instructor</label>
+                                                <p class="text-sm font-medium text-gray-800" x-text="course.instructor"></p>
+                                            </div>
+                                            <div>
+                                                <label class="text-xs font-medium text-gray-500">Grade Method</label>
+                                                <p class="text-sm font-medium text-gray-800">Normal</p>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 flex justify-between items-center">
+                                            <div>
+                                                <p class="text-sm text-gray-600"><strong>Delivery:</strong> <span x-text="course.delivery"></span></p>
+                                            </div>
+                                            <div class="flex space-x-2">
+                                                <button @click="changeGradeMethod(course)" class="text-sm font-medium text-blue-600 hover:text-blue-500">Change Grade Method</button>
+                                                <button @click="dropCourse(course.id, course.code)" class="text-sm font-medium text-red-600 hover:text-red-500">Drop/Withdraw</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-gray-200">
+                                        <button @click="open = !open" class="flex justify-between items-center w-full p-4 text-sm font-medium text-gray-600 hover:bg-gray-50">
+                                            <span>View Course Notes</span>
+                                            <svg :class="{'rotate-180': open}" class="w-5 h-5 transform transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div x-show="open" x-transition class="p-4 pt-0 text-sm text-gray-700 space-y-2">
+                                            <p>This course may have specific requirements or notes. Contact your instructor for more details.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="bg-white rounded-xl shadow-lg p-6">
+                                <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Add (Register)</h2>
+                                <form @submit.prevent="quickAdd" class="flex items-end space-x-4">
+                                    <div class="flex-grow">
+                                        <label for="course-ids" class="block text-sm font-medium text-gray-700">Course ID(s)</label>
+                                        <input x-model="quickAddInput" type="text" name="course-ids" id="course-ids" placeholder="e.g. 000177, 000006" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                                        <p class="mt-1 text-xs text-gray-500">Separate multiple IDs with a comma.</p>
+                                    </div>
+                                    <button type="submit" class="inline-block bg-blue-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-blue-700">
+                                        Register
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notification -->
+        <div x-show="showToast" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 transform translate-y-2"
+             x-transition:enter-end="opacity-100 transform translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+            <p x-text="toastMessage"></p>
+        </div>
+
+    </div>
+
+    <script>
+        function schedulePage() {
+            return {
+                registered: [],
+                quickAddInput: '',
+                showToast: false,
+                toastMessage: '',
+
+                init() {
+                    this.loadRegistered();
+                },
+
+                loadRegistered() {
+                    const saved = localStorage.getItem('registeredCourses');
+                    this.registered = saved ? JSON.parse(saved) : [];
+                },
+
+                saveRegistered() {
+                    localStorage.setItem('registeredCourses', JSON.stringify(this.registered));
+                },
+
+                dropCourse(courseId, courseCode) {
+                    if (confirm(`Are you sure you want to drop ${courseCode}?`)) {
+                        this.registered = this.registered.filter(c => c.id !== courseId);
+                        this.saveRegistered();
+                        this.displayToast(`${courseCode} has been dropped`);
+                    }
+                },
+
+                changeGradeMethod(course) {
+                    const options = ['Normal', 'Pass/Fail', 'Audit'];
+                    const current = 'Normal';
+                    alert(`Grade method options for ${course.code}:\n\n${options.join('\n')}\n\nCurrently set to: ${current}\n\nThis is a demo - grade method not actually changed.`);
+                },
+
+                quickAdd() {
+                    if (!this.quickAddInput.trim()) {
+                        this.displayToast('Please enter a course ID');
+                        return;
+                    }
+                    
+                    // Demo: show that the feature would work
+                    this.displayToast(`Quick Add feature submitted for: ${this.quickAddInput}`);
+                    this.quickAddInput = '';
+                },
+
+                displayToast(message) {
+                    this.toastMessage = message;
+                    this.showToast = true;
+                    setTimeout(() => {
+                        this.showToast = false;
+                    }, 3000);
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
